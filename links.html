@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogosDev | Links Úteis</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="links.css">
+</head>
+<body class="links-body">
+    <header class="links-header">
+        <a class="links-brand" href="index.html" aria-label="Voltar ao início">
+            <span class="links-brand-mark">L</span>
+            <span>
+                <strong>LogosDev</strong>
+                <small>Links Úteis</small>
+            </span>
+        </a>
+        <nav class="links-nav" aria-label="Navegação">
+            <a href="index.html">Início</a>
+            <a href="admin.html">Área Administrativa</a>
+        </nav>
+    </header>
+
+    <main class="links-layout">
+        <aside class="links-sidebar">
+            <div class="sidebar-heading">
+                <span>Coleção</span>
+                <button id="addLinkBtn" class="icon-btn" type="button" title="Adicionar link" aria-label="Adicionar link">+</button>
+            </div>
+            <button class="collection-filter active" type="button" data-category="Todos">
+                <span>Todos os links</span>
+                <strong id="allCount">0</strong>
+            </button>
+            <div id="categoryList" class="category-list"></div>
+        </aside>
+
+        <section class="links-main">
+            <div class="links-toolbar">
+                <label class="search-box" for="searchInput">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="searchInput" type="search" placeholder="Buscar por título, categoria ou tópico">
+                </label>
+                <select id="topicFilter" class="topic-filter" aria-label="Filtrar por tópico">
+                    <option value="">Todos os tópicos</option>
+                </select>
+            </div>
+
+            <div class="links-heading">
+                <div>
+                    <span id="currentCategory" class="eyebrow">TODOS OS LINKS</span>
+                    <h1>Minha biblioteca</h1>
+                </div>
+                <button id="headerAddBtn" class="primary-btn" type="button">+ Novo link</button>
+            </div>
+
+            <div id="linksGrid" class="links-grid" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <dialog id="linkDialog" class="link-dialog">
+        <form id="linkForm" method="dialog">
+            <div class="dialog-heading">
+                <div>
+                    <span id="dialogEyebrow" class="eyebrow">NOVO LINK</span>
+                    <h2 id="dialogTitle">Adicionar link</h2>
+                </div>
+                <button id="closeDialogBtn" class="dialog-close" type="button" aria-label="Fechar">×</button>
+            </div>
+
+            <input id="linkId" type="hidden">
+            <div class="form-grid">
+                <label class="full-field">
+                    Título *
+                    <input id="linkTitle" type="text" placeholder="Ex.: Documentação do projeto" required maxlength="80">
+                </label>
+                <label>
+                    URL *
+                    <input id="linkUrl" type="url" placeholder="https://exemplo.com" required>
+                </label>
+                <label>
+                    Categoria *
+                    <input id="linkCategory" type="text" placeholder="Ex.: Desenvolvimento" required maxlength="40" list="categorySuggestions">
+                    <datalist id="categorySuggestions"></datalist>
+                </label>
+                <label class="full-field">
+                    Tópico
+                    <input id="linkTopic" type="text" placeholder="Ex.: Front-end" maxlength="40" list="topicSuggestions">
+                    <datalist id="topicSuggestions"></datalist>
+                </label>
+                <label class="full-field">
+                    Anotações
+                    <textarea id="linkNotes" rows="4" placeholder="Por que este link é útil?" maxlength="500"></textarea>
+                </label>
+            </div>
+            <div class="dialog-actions">
+                <button id="cancelDialogBtn" class="secondary-btn" type="button">Cancelar</button>
+                <button class="primary-btn" type="submit">Salvar link</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="links.js"></script>
+</body>
+</html>
